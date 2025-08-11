@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# Script to help get Supabase Service Key
+# Usage: ./get-supabase-key.sh
+
+echo "🔑 How to get your Supabase Service Key:"
+echo "========================================="
+echo ""
+echo "1. Go to your Supabase Dashboard: https://supabase.com/dashboard"
+echo "2. Select your project: vgdysvsuxaldhonrzktn (Agent Chat UI)"
+echo "3. Go to Settings (gear icon in left sidebar)"
+echo "4. Click on 'API' in the settings menu"
+echo "5. Under 'Project API keys' section:"
+echo "   - Copy the 'service_role' key (NOT the anon key)"
+echo "   - This key starts with 'eyJ...' and is much longer"
+echo ""
+echo "6. Add it to your .env.production file:"
+echo "   SUPABASE_SERVICE_KEY=\"your_service_role_key_here\""
+echo ""
+echo "⚠️  IMPORTANT: Keep this key secret! It has admin access to your database."
+echo ""
+echo "Your current Supabase configuration:"
+echo "- Project URL: https://vgdysvsuxaldhonrzktn.supabase.co ✅"
+echo "- Anon Key: Already configured ✅"
+echo "- Service Key: ❌ MISSING - Please add this"
+echo ""
+echo "Direct link to your project settings:"
+echo "https://supabase.com/dashboard/project/vgdysvsuxaldhonrzktn/settings/api"
+echo ""
+echo "After adding the service key, run:"
+echo "  ./deploy.sh"
