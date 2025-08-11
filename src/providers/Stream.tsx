@@ -168,7 +168,7 @@ const StreamSession = ({
 };
 
 // Default values for the form
-const DEFAULT_API_URL = "https://ai-agent.onl/api";
+const DEFAULT_API_URL = "http://127.0.0.1:2024";
 const DEFAULT_ASSISTANT_ID = "agent";
 
 export const StreamProvider: React.FC<{ children: ReactNode }> = ({

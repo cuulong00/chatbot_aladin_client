@@ -52,7 +52,7 @@ function ThreadComponent() {
   } = state;
 
   const [artifactOpen, closeArtifact] = useArtifactOpen();
-  const { selectedAgent } = useAgent();
+  const { selectedAgent } = useAgent(); // selectedAgent kept for future metadata if needed
 
   return (
     <div className="flex h-screen w-full overflow-hidden">
@@ -262,13 +262,7 @@ function ThreadComponent() {
                         <RobotHeadIcon className="h-12 w-12 flex-shrink-0 transition-transform hover:scale-110" />
                         <div className="text-center">
                           <h2 className="text-xl sm:text-2xl font-semibold tracking-tight">
-                            {selectedAgent?.domain === "travel"
-                              ? "Travel Agent"
-                              : selectedAgent?.domain === "insurance"
-                                ? "Insurance Agent"
-                                : selectedAgent?.domain === "accounting"
-                                  ? "Accounting Agent"
-                                  : "AI Robot Assistant"}
+                            Aladin Marketing
                             {userInfo?.name && (
                               <span className="text-lg text-gray-600 ml-2">
                                 , Xin chào {userInfo.name}!

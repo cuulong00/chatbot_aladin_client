@@ -50,7 +50,8 @@ export class CustomStreaming {
       console.log('🔍 CustomStreaming: Sending request with config:', runData);
 
       // Send streaming request
-      const response = await fetch(`${apiUrl}/threads/${threadId}/runs/stream`, {
+      console.log("apiUrl", apiUrl);
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/threads/${threadId}/runs/stream`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -149,7 +150,7 @@ export class CustomStreaming {
 
 // Create thread utility
 export async function createThread(apiUrl: string): Promise<string> {
-  const response = await fetch(`${apiUrl}/threads`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/threads`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -6,7 +6,7 @@ import { logger } from '@/lib/logger';
 
 export function FetchInterceptorProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://ai-agent.onl/api';
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:2024';
     
     try {
       setupFetchInterceptor(apiUrl);

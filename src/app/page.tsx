@@ -8,7 +8,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AgentProvider } from "@/providers/Agent";
-import { AgentPanel } from "@/components/agent/AgentPanel";
 import { logger } from "@/lib/logger";
 import LangGraphSDKChatTest from "../LangGraphSDKChatTest";
 
@@ -30,7 +29,6 @@ function ChatPageContent(): React.ReactNode {
         <div className="flex-1 overflow-hidden">
           <Thread />
         </div>
-        <AgentPanel />
       </div>
     </div>
   );

@@ -38,7 +38,6 @@ import { ThreadView } from "@/components/thread/agent-inbox/index";
 import { GenericInterruptView } from "@/components/thread/messages/generic-interrupt";
 import { isAgentInboxInterruptSchema } from "@/lib/agent-inbox-interrupt";
 import { useAgent } from "@/providers/Agent";
-import { FooterInfo } from "@/components/layout/FooterInfo";
 
 function StickyToBottomContent(props: {
   content: ReactNode;
@@ -69,7 +68,8 @@ function StickyToBottomContent(props: {
 
 // Helper function to create thread
 async function createThread(apiUrl: string): Promise<string> {
-  const response = await fetch(`${apiUrl}/threads`, {
+  console.log("createThread -> apiUrl", apiUrl);
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/threads`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -154,6 +154,7 @@ export function StreamingThread() {
     };
 
     try {
+      
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/threads/${currentThreadId}/runs/stream`, {
         method: 'POST',
         headers: {

@@ -52,7 +52,7 @@ export default function StreamingTest({ apiUrl, assistantId }: { apiUrl: string;
 
     let response: Response;
     try {
-      response = await fetch(`${apiUrl}/threads/${threadId}/runs/stream`, {
+      response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/threads/${threadId}/runs/stream`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -208,7 +208,7 @@ export default function StreamingTest({ apiUrl, assistantId }: { apiUrl: string;
 }
 
 async function createThread(apiUrl: string): Promise<string> {
-  const response = await fetch(`${apiUrl}/threads`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/threads`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

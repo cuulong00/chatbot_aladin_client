@@ -82,7 +82,7 @@ export function useThread() {
   useEffect(() => {
     if (!clientRef.current) {
       clientRef.current = new Client({
-        apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "https://ai-agent.onl/api",
+        apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "http://127.0.0.1:2024",
       });
     }
     return () => {
@@ -262,10 +262,9 @@ export function useThread() {
     };
 
     const toolMessages = ensureToolCallsHaveResponses(messages as any[]);
-    let domain = selectedAgent?.domain || localStorage.getItem('selectedAgentDomain') || null;
+    // Single-agent mode: domain removed from context
     const context = {
       ...(Object.keys(artifactContext).length > 0 ? artifactContext : {}),
-      ...(domain ? { domain } : {}),
     };
 
     setInput("");
@@ -276,7 +275,7 @@ export function useThread() {
     setMessages([...messages, newHumanMessage as any, placeholderAIMessage as any]);
 
     if (!clientRef.current) {
-      clientRef.current = new Client({ apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "https://ai-agent.onl/api" });
+      clientRef.current = new Client({ apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "http://127.0.0.1:2024" });
     }
     const client = clientRef.current;
 
@@ -296,7 +295,7 @@ export function useThread() {
       const messagesWithUser = [...toolMessages, newHumanMessage];
       const streamInput = {
         messages: messagesWithUser,
-        ...(Object.keys(context).length > 0 ? { context } : {}),
+        ...(Object.keys(context).length > 0 ? { context } : {}), // context now excludes domain
       };
 
       const controller = new AbortController();
@@ -434,7 +433,7 @@ export function useThread() {
 
   const onContinue = useCallback(async () => {
     if (!clientRef.current) {
-      clientRef.current = new Client({ apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "https://ai-agent.onl/api" });
+      clientRef.current = new Client({ apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "http://127.0.0.1:2024" });
     }
     const currentThreadId = localThreadId || threadId;
     if (!currentThreadId || typeof currentThreadId !== "string" || !/^[0-9a-fA-F-]{36}$/.test(currentThreadId)) {

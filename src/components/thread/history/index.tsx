@@ -228,7 +228,7 @@ export default function ThreadHistory() {
       {/* Connection Status at bottom - fixed footer */}
       <div className="absolute bottom-0 left-0 right-0 border-t bg-white flex-shrink-0 z-20 px-1.5 py-1 pb-[5px]">
         <ConnectionStatus
-          apiUrl={process.env.NEXT_PUBLIC_API_URL || 'https://ai-agent.onl/api'}
+          apiUrl={process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:2024'}
           apiKey={getApiKey() ?? undefined}
           compact={true}
         />

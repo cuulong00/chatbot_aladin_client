@@ -22,6 +22,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  if (typeof window !== 'undefined') {
+    // Debug: log API URL once on client
+    // eslint-disable-next-line no-console
+    console.log('DEBUG NEXT_PUBLIC_API_URL =', process.env.NEXT_PUBLIC_API_URL);
+  }
   return (
     <html lang="en">
       <body className={inter.className}>

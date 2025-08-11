@@ -12,7 +12,7 @@ import { useQueryState } from "nuqs";
 
 export function useThreadLogic() {
   const { state, actions } = useThreadState();
-  const { selectedAgent } = useAgent();
+  const { selectedAgent } = useAgent(); // retained for potential UI title usage only
   const [artifactContext, setArtifactContext] = useArtifactContext();
   const [chatHistoryOpen, setChatHistoryOpen] = useState(true);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
@@ -427,7 +427,7 @@ export function useThreadLogic() {
 
     try {
       const client = new Client({
-        apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "https://ai-agent.onl/api",
+        apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "http://127.0.0.1:2024",
       });
 
       console.log("[LangGraph] Sending cancel signal for thread:", localThreadId);
@@ -520,7 +520,7 @@ export function useThreadLogic() {
 
     try {
       const client = new Client({
-        apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "https://ai-agent.onl/api",
+        apiUrl: process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "http://127.0.0.1:2024",
       });
 
       console.log("[LangGraph] Resuming (APPROVED) workflow for thread:", localThreadId);
@@ -707,7 +707,7 @@ export function useThreadLogic() {
 
         const client = new Client({
           apiUrl:
-            process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "https://ai-agent.onl/api",
+            process.env.NEXT_PUBLIC_DEPLOYMENT_URL || "http://127.0.0.1:2024",
         });
 
         const threadId =
@@ -721,21 +721,8 @@ export function useThreadLogic() {
 
         const toolMessages = ensureToolCallsHaveResponses(messages as any[]);
 
-        // Always include agent domain similar to old file logic
-        let domain = null;
-        try {
-          domain = selectedAgent?.domain || localStorage.getItem('selectedAgentDomain') || null;
-        } catch (error) {
-          // Ignore localStorage errors in some environments
-          console.debug('localStorage access failed:', error);
-        }
-
-        // Create context with domain like in old file
-        const context = {
-          ...(domain ? { domain } : {}),
-        };
-
-        console.log("🎯 Using domain in context:", domain);
+  // Single-agent mode: domain context removed
+  const context = {} as Record<string, any>;
 
         const stream = client.runs.stream(
           threadId,
@@ -743,7 +730,7 @@ export function useThreadLogic() {
           {
             input: {
               messages: [...toolMessages, userMessage],
-              ...(Object.keys(context).length > 0 ? { context } : {})
+              // domain removed from context in single-agent mode
             },
             streamSubgraphs: true,
             streamMode: ["values", "messages", "custom"],

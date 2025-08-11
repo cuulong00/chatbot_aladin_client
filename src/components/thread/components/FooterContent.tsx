@@ -122,16 +122,7 @@ export function FooterContent() {
         )}
       </div>
 
-      <div className="px-4 py-3 bg-gray-50/50 border-t border-gray-200">
-        <div className="flex items-center justify-center gap-2">
-          <div
-            className="text-gray-700 font-medium"
-            style={{ fontSize: "11px" }}
-          >
-            📧 tranduong24h@gmail.com • 📞 +84984434979
-          </div>
-        </div>
-      </div>
+  {/* Footer removed per request */}
     </div>
   );
 }

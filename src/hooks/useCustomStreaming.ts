@@ -66,7 +66,7 @@ export function useCustomStreaming(apiUrl: string, assistantId: string) {
         stream_subgraphs: true
       };
 
-      const response = await fetch(`${apiUrl}/threads/${currentThreadId}/runs/stream`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/threads/${currentThreadId}/runs/stream`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
